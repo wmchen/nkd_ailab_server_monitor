@@ -1,2 +1,6 @@
 mlcbase
 toml
+fastapi
+uvicorn
+json2html
+apscheduler
