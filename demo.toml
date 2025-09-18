@@ -1,0 +1,16 @@
+timezone = "Asia/Shanghai"
+
+[server]
+timeout = 20  # seconds
+
+[server.server_name_1]
+ip = "192.168.3.80"
+port = 22
+user = "username"
+password = "password"
+
+[server.server_name_2]
+ip = "192.168.3.81"
+port = 22
+user = "username"
+password = "password"
