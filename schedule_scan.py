@@ -19,11 +19,13 @@ def scan_and_save(config: ConfigFile, logger: Logger):
         parser = LinuxParser(name, config, logger)
         cpu_info = parser.cpu_info
         mem_info = parser.memory_info
+        disk_info = parser.disk_info
         info = {
             "OS": parser.os_name,
             "IP": parser.ip_address,
             "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
             "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
+            "DISK": f"Usage: {disk_info['used']}/{disk_info['total']} ({disk_info['percent']}), Avaiable: {disk_info['available']}",
             "GPU": display_gpu_info(parser.gpu_info)
         }
         result[name] = info

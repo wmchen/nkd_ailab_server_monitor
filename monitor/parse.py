@@ -95,6 +95,35 @@ class LinuxParser:
             except Exception as e:
                 self.logger.error(f"Failed to get memory info of server '{self.name}': {str(e)}")
                 return None
+            
+    @property
+    def disk_info(self):
+        self.logger.info(f"Getting disk utilization of server '{self.name}'")
+        if self.ssh is None:
+            return None
+        else:
+            try:
+                start_time = time.time()
+
+                info, _  = self.ssh.execute("df -h")
+                info = info.strip().split("\n")
+                for line in info:
+                    line = line.split(" ")
+                    while "" in line:
+                        line.remove("")
+                    if line[-1] == "/":
+                        total = line[1]
+                        used = line[2]
+                        available = line[3]
+                        percent = line[4]
+                        break
+                
+                end_time = time.time()
+                self.logger.success(f"Finished in {end_time - start_time} seconds")
+                return dict(total=total, used=used, available=available, percent=percent)
+            except Exception as e:
+                self.logger.error(f"Failed to get disk utilization of server '{self.name}': {str(e)}")
+                return None
 
     @property
     def gpu_info(self):

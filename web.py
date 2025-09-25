@@ -36,11 +36,13 @@ async def get_lab_all_server():
                 parser = LinuxParser(name, config, logger)
                 cpu_info = parser.cpu_info
                 mem_info = parser.memory_info
+                disk_info = parser.disk_info
                 server_info = {
                     "OS": parser.os_name,
                     "IP": parser.ip_address,
                     "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
                     "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
+                    "DISK": f"Usage: {disk_info['used']}/{disk_info['total']} ({disk_info['percent']}), Avaiable: {disk_info['available']}",
                     "GPU": display_gpu_info(parser.gpu_info)
                 }
                 info[name] = server_info
@@ -78,11 +80,13 @@ async def get_lab_server_via_name(server_name: str):
             parser = LinuxParser(server_name, config, logger)
             cpu_info = parser.cpu_info
             mem_info = parser.memory_info
+            disk_info = parser.disk_info
             server_info = {
                 "OS": parser.os_name,
                 "IP": parser.ip_address,
                 "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
                 "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
+                "DISK": f"Usage: {disk_info['used']}/{disk_info['total']} ({disk_info['percent']}), Avaiable: {disk_info['available']}",
                 "GPU": display_gpu_info(parser.gpu_info)
             }
             info[server_name] = server_info
@@ -104,11 +108,13 @@ async def get_lab_all_server_force_update():
             parser = LinuxParser(name, config, logger)
             cpu_info = parser.cpu_info
             mem_info = parser.memory_info
+            disk_info = parser.disk_info
             server_info = {
                 "OS": parser.os_name,
                 "IP": parser.ip_address,
                 "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
                 "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
+                "DISK": f"Usage: {disk_info['used']}/{disk_info['total']} ({disk_info['percent']}), Avaiable: {disk_info['available']}",
                 "GPU": display_gpu_info(parser.gpu_info)
             }
             info[name] = server_info
@@ -129,11 +135,13 @@ async def get_lab_server_via_name_force_update(server_name: str):
         parser = LinuxParser(server_name, config, logger)
         cpu_info = parser.cpu_info
         mem_info = parser.memory_info
+        disk_info = parser.disk_info
         server_info = {
             "OS": parser.os_name,
             "IP": parser.ip_address,
             "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
             "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
+            "DISK": f"Usage: {disk_info['used']}/{disk_info['total']} ({disk_info['percent']}), Avaiable: {disk_info['available']}",
             "GPU": display_gpu_info(parser.gpu_info)
         }
         info[server_name] = server_info
