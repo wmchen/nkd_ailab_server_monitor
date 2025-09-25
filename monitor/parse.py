@@ -220,3 +220,43 @@ class LinuxParser:
             "GPU": self.gpu_info
         }
         return json.dumps(info, indent=4)
+
+
+def display_gpu_info(gpu_info):
+    display = {
+        "Driver": gpu_info["driver_version"],
+        "CUDA": gpu_info["cuda_version"],
+        "GPU Count": gpu_info["num_gpu"],
+        "Devices": []
+    }
+    
+    for gpu in gpu_info["gpu"]:
+        device = {
+            "ID": gpu["gpu_id"],
+            "Name": gpu["product_name"],
+            "Bus ID": gpu["bus_id"],
+            "Fan": gpu["fan_speed"],
+            "Temperature": gpu["temperature"],
+            "Power": f'{gpu["power_draw"]} / {gpu["power_limit"]} W',
+            "Memory": f'{gpu["used_memory"]} / {gpu["total_memory"]} MB',
+            "Util (%)": gpu["utilization"],
+            "Processes": None,
+            "Status": gpu["status"]
+        }
+        if gpu["processes"] is not None:
+            device["Processes"] = []
+            for p in gpu["processes"]:
+                device["Processes"].append({
+                    "PID": p["pid"],
+                    "User": p["user"],
+                    "CPU (%)": p["cpu_util"],
+                    "Mem (%)": p["mem_util"],
+                    "Type": p["compute_type"],
+                    "GPU Mem": f'{p["gpu_used_mem"]} MB',
+                    "GPU (%)": p["gpu_util"],
+                    "Args": p["args"],
+                    "Elapsed": p["elapsed"]
+                })
+        display["Devices"].append(device)
+    
+    return display

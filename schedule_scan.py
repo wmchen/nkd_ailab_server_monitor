@@ -7,7 +7,7 @@ import pytz
 from mlcbase import Logger, listdir, remove
 from apscheduler.schedulers.background import BlockingScheduler
 
-from monitor import ConfigFile, LinuxParser
+from monitor import ConfigFile, LinuxParser, display_gpu_info
 
 
 def scan_and_save(config: ConfigFile, logger: Logger):
@@ -24,7 +24,7 @@ def scan_and_save(config: ConfigFile, logger: Logger):
             "IP": parser.ip_address,
             "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
             "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
-            "GPU": parser.gpu_info
+            "GPU": display_gpu_info(parser.gpu_info)
         }
         result[name] = info
         parser.ssh.close()

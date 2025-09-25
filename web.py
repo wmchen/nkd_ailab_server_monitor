@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, Response
 from json2html import json2html
 from mlcbase import Logger, listdir, remove
 
-from monitor import ConfigFile, LinuxParser
+from monitor import ConfigFile, LinuxParser, display_gpu_info
 
 
 app = FastAPI()
@@ -41,7 +41,7 @@ async def get_lab_all_server():
                     "IP": parser.ip_address,
                     "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
                     "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
-                    "GPU": parser.gpu_info
+                    "GPU": display_gpu_info(parser.gpu_info)
                 }
                 info[name] = server_info
                 parser.ssh.close()
@@ -83,7 +83,7 @@ async def get_lab_server_via_name(server_name: str):
                 "IP": parser.ip_address,
                 "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
                 "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
-                "GPU": parser.gpu_info
+                "GPU": display_gpu_info(parser.gpu_info)
             }
             info[server_name] = server_info
             parser.ssh.close()
@@ -109,7 +109,7 @@ async def get_lab_all_server_force_update():
                 "IP": parser.ip_address,
                 "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
                 "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
-                "GPU": parser.gpu_info
+                "GPU": display_gpu_info(parser.gpu_info)
             }
             info[name] = server_info
             parser.ssh.close()
@@ -134,7 +134,7 @@ async def get_lab_server_via_name_force_update(server_name: str):
             "IP": parser.ip_address,
             "CPU": f"{cpu_info['name']} (Cores: {cpu_info['num_cores']})",
             "RAM": f"{mem_info['used']} / {mem_info['total']} GB",
-            "GPU": parser.gpu_info
+            "GPU": display_gpu_info(parser.gpu_info)
         }
         info[server_name] = server_info
         parser.ssh.close()
